@@ -1,26 +1,32 @@
+const bcrypt = require('bcrypt');
+
+// Simple in-memory user storage
+const users = [];
+
 class UserModel {
-    constructor(db) {
-        this.db = db;
-        this.tableName = 'users';
+    constructor() {
+        this.users = users;
     }
 
     async createUser(userData) {
-        const { username, password } = userData;
-        const query = `INSERT INTO ${this.tableName} (username, password) VALUES (?, ?)`;
-        const result = await this.db.run(query, [username, password]);
-        return result.lastID;
+        const { email, password } = userData;
+        const hashedPassword = await bcrypt.hash(password, 10);
+        const user = {
+            _id: Date.now().toString(),
+            email,
+            password: hashedPassword,
+            createdAt: new Date()
+        };
+        this.users.push(user);
+        return user;
     }
 
-    async findUserByUsername(username) {
-        const query = `SELECT * FROM ${this.tableName} WHERE username = ?`;
-        const user = await this.db.get(query, [username]);
-        return user;
+    async findByEmail(email) {
+        return this.users.find(user => user.email === email);
     }
 
     async getUserById(userId) {
-        const query = `SELECT * FROM ${this.tableName} WHERE id = ?`;
-        const user = await this.db.get(query, [userId]);
-        return user;
+        return this.users.find(user => user._id === userId);
     }
 }
 

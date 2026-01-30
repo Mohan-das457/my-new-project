@@ -5,10 +5,10 @@ const router = express.Router();
 const authController = new AuthController();
 
 const setUserRoutes = (app) => {
-    router.post('/login', authController.login);
-    router.post('/register', authController.register);
+    router.post('/login', (req, res) => authController.login(req, res));
+    router.post('/register', (req, res) => authController.register(req, res));
 
-    app.use('/api/users', router);
+    app.use('/api', router);
 };
 
 module.exports = setUserRoutes;

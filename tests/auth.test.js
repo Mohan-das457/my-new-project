@@ -1,21 +1,12 @@
 const request = require('supertest');
-const app = require('../server'); // Assuming server.js exports the Express app
-const UserModel = require('../models/userModel');
+const app = require('../server');
 
 describe('Authentication Tests', () => {
-    beforeAll(async () => {
-        // Setup code to run before tests, e.g., connecting to the database
-    });
-
-    afterAll(async () => {
-        // Cleanup code to run after tests, e.g., closing the database connection
-    });
-
     test('User can register', async () => {
         const response = await request(app)
-            .post('/api/register') // Adjust the route as necessary
+            .post('/api/register')
             .send({
-                username: 'testuser',
+                email: 'test@example.com',
                 password: 'testpassword'
             });
         
@@ -25,9 +16,9 @@ describe('Authentication Tests', () => {
 
     test('User can login', async () => {
         const response = await request(app)
-            .post('/api/login') // Adjust the route as necessary
+            .post('/api/login')
             .send({
-                username: 'testuser',
+                email: 'test@example.com',
                 password: 'testpassword'
             });
         
@@ -37,13 +28,13 @@ describe('Authentication Tests', () => {
 
     test('Login fails with wrong password', async () => {
         const response = await request(app)
-            .post('/api/login') // Adjust the route as necessary
+            .post('/api/login')
             .send({
-                username: 'testuser',
+                email: 'test@example.com',
                 password: 'wrongpassword'
             });
         
         expect(response.status).toBe(401);
-        expect(response.body).toHaveProperty('message', 'Invalid credentials');
+        expect(response.body).toHaveProperty('message', 'Invalid email or password');
     });
 });

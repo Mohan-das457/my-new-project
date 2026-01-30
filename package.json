@@ -17,6 +17,9 @@
     "jest": "^26.6.0",
     "supertest": "^6.1.0"
   },
+  "jest": {
+    "testEnvironment": "node"
+  },
   "author": "Your Name",
   "license": "MIT"
 }
